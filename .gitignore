@@ -1,0 +1,6 @@
+.env
+.venv/
+__pycache__/
+data/yaksok.db
+data/build/
+dist/video_work/

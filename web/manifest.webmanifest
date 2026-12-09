@@ -1,0 +1,14 @@
+{
+  "name": "약속 잡아줘",
+  "short_name": "약속 잡아줘",
+  "description": "단톡방 약속, 링크 하나로. 날짜·장소·식당을 AI가 정해 드려요.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f5ff",
+  "theme_color": "#f6f5ff",
+  "lang": "ko",
+  "icons": [
+    {"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}

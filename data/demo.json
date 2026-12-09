@@ -1,0 +1,333 @@
+{
+ "id": "demo",
+ "title": "팀 회식",
+ "when": "다음 주 평일 저녁",
+ "range": {
+  "from": "2026-12-14",
+  "to": "2026-12-18",
+  "dates": [
+   "2026-12-14",
+   "2026-12-15",
+   "2026-12-16",
+   "2026-12-17",
+   "2026-12-18"
+  ],
+  "label": "12/14(월)~12/18(금) 평일 저녁",
+  "time_hint": "저녁"
+ },
+ "created": "2026-12-09T13:15:47",
+ "host": "m8sy5kzz",
+ "people": [
+  {
+   "id": "m8sy5kzz",
+   "token": "89JcJh_Cto1fjjxyrmKkPQ",
+   "name": "수진",
+   "said": "월화는 출장이라 안 돼요. 강남에서 출발해요",
+   "parsed": {
+    "days": [
+     {
+      "date": "2026-12-14",
+      "status": "no",
+      "from": "",
+      "note": "출장"
+     },
+     {
+      "date": "2026-12-15",
+      "status": "no",
+      "from": "",
+      "note": "출장"
+     },
+     {
+      "date": "2026-12-16",
+      "status": "maybe",
+      "from": "",
+      "note": ""
+     },
+     {
+      "date": "2026-12-17",
+      "status": "maybe",
+      "from": "",
+      "note": ""
+     },
+     {
+      "date": "2026-12-18",
+      "status": "maybe",
+      "from": "",
+      "note": ""
+     }
+    ],
+    "origin": "강남",
+    "origin_said": "강남에서 출발해요",
+    "likes": [],
+    "avoid": [],
+    "budget_max": 0,
+    "drink": "any",
+    "other": "",
+    "summary": "월요일·화요일은 출장이라 어렵고, 강남에서 출발하신다고 이해했어요. 수·목·금 중에서는 언제가 괜찮으세요?",
+    "ask_back": "수·목·금 중에 가능한 날이 있으세요?"
+   },
+   "updated": "2026-12-09T13:15:51"
+  },
+  {
+   "id": "6m22y8rj",
+   "token": "TGRIvFi_NP2pP61uA46m0Q",
+   "name": "태호",
+   "said": "수요일은 야간 근무예요. 사당 살아요",
+   "parsed": {
+    "days": [
+     {
+      "date": "2026-12-14",
+      "status": "maybe",
+      "from": "",
+      "note": ""
+     },
+     {
+      "date": "2026-12-15",
+      "status": "maybe",
+      "from": "",
+      "note": ""
+     },
+     {
+      "date": "2026-12-16",
+      "status": "no",
+      "from": "",
+      "note": "야간 근무"
+     },
+     {
+      "date": "2026-12-17",
+      "status": "maybe",
+      "from": "",
+      "note": ""
+     },
+     {
+      "date": "2026-12-18",
+      "status": "maybe",
+      "from": "",
+      "note": ""
+     }
+    ],
+    "origin": "사당",
+    "origin_said": "사당 살아요",
+    "likes": [],
+    "avoid": [],
+    "budget_max": 0,
+    "drink": "any",
+    "other": "",
+    "summary": "수요일(12/16)은 야간 근무라 어렵고, 사당에서 출발하시는 걸로 이해했어요. 다른 날은 아직 확실하지 않아 '애매'로 두었어요.",
+    "ask_back": "수요일 말고 월·화·목·금 중에는 언제 괜찮으세요?"
+   },
+   "updated": "2026-12-09T13:15:54"
+  },
+  {
+   "id": "eym3jnt6",
+   "token": "eE7awODDhCtMeuPhpPcLFg",
+   "name": "하늘",
+   "said": "금요일은 가족 모임이 있어요. 잠실에서 가요",
+   "parsed": {
+    "days": [
+     {
+      "date": "2026-12-14",
+      "status": "maybe",
+      "from": "",
+      "note": ""
+     },
+     {
+      "date": "2026-12-15",
+      "status": "maybe",
+      "from": "",
+      "note": ""
+     },
+     {
+      "date": "2026-12-16",
+      "status": "maybe",
+      "from": "",
+      "note": ""
+     },
+     {
+      "date": "2026-12-17",
+      "status": "maybe",
+      "from": "",
+      "note": ""
+     },
+     {
+      "date": "2026-12-18",
+      "status": "no",
+      "from": "",
+      "note": "가족 모임"
+     }
+    ],
+    "origin": "잠실",
+    "origin_said": "잠실에서 가요",
+    "likes": [],
+    "avoid": [],
+    "budget_max": 0,
+    "drink": "any",
+    "other": "",
+    "summary": "금요일(18일)은 가족 모임이 있어서 어렵고, 잠실에서 출발하시는 걸로 이해했어요. 월~목은 아직 말씀이 없어서 애매한 날로 두었어요.",
+    "ask_back": "월요일부터 목요일 중에서는 언제가 괜찮으세요?"
+   },
+   "updated": "2026-12-09T13:15:58"
+  },
+  {
+   "id": "h97b8vdj",
+   "token": "ObSvQM1QGPwjhYdhR5gk9g",
+   "name": "도윤",
+   "said": "목요일은 회식이 잡혀 있어서 어려울 것 같아요. 나머지는 다 괜찮고 여의도에서 출발해요",
+   "parsed": {
+    "days": [
+     {
+      "date": "2026-12-14",
+      "status": "ok",
+      "from": "",
+      "note": ""
+     },
+     {
+      "date": "2026-12-15",
+      "status": "ok",
+      "from": "",
+      "note": ""
+     },
+     {
+      "date": "2026-12-16",
+      "status": "ok",
+      "from": "",
+      "note": ""
+     },
+     {
+      "date": "2026-12-17",
+      "status": "no",
+      "from": "",
+      "note": "다른 회식 일정"
+     },
+     {
+      "date": "2026-12-18",
+      "status": "ok",
+      "from": "",
+      "note": ""
+     }
+    ],
+    "origin": "여의도",
+    "origin_said": "여의도에서 출발해요",
+    "likes": [],
+    "avoid": [],
+    "budget_max": 0,
+    "drink": "any",
+    "other": "",
+    "summary": "목요일(17일)은 다른 회식이 있어 어렵고, 월·화·수·금은 모두 괜찮으시군요. 여의도에서 출발하시는 걸로 이해했어요!",
+    "ask_back": ""
+   },
+   "updated": "2026-12-09T13:16:01"
+  }
+ ],
+ "questions": [
+  {
+   "id": "humtk3",
+   "to": "h97b8vdj",
+   "to_name": "도윤",
+   "text": "17일(목)이 나머지 세 분 모두 되는 유일한 날이에요. 그날 다른 회식은 일찍 빠지시거나 조정이 혹시 가능할까요?",
+   "choices": [
+    "네, 조정해 볼게요",
+    "늦게라도 갈게요",
+    "어려워요"
+   ],
+   "answer": "늦게라도 갈게요",
+   "asked": "2026-12-09T13:16:23",
+   "answered": "2026-12-09T13:16:24"
+  }
+ ],
+ "votes": {
+  "m8sy5kzz": "yes",
+  "6m22y8rj": "yes",
+  "eym3jnt6": "yes"
+ },
+ "plan": {
+  "status": "proposed",
+  "date": "2026-12-17",
+  "time": "19:00",
+  "station": "신논현",
+  "restaurants": [
+   {
+    "name": "더바른정육식당 강남신논현본점",
+    "why": "가리는 음식 없는 팀이라 회식 메뉴로 무난한 고깃집, 역에서 109m로 가까워요",
+    "category": "육류,고기",
+    "category_full": "한식 > 육류,고기",
+    "m": 109,
+    "url": "http://place.map.kakao.com/77153801",
+    "kakao_id": "77153801",
+    "address": "서울 강남구 강남대로 482"
+   },
+   {
+    "name": "대포집 논현본점",
+    "why": "고기와 술을 같이 하기 좋은 곳이라 늦게 오는 도윤 님도 합류하기 편해요",
+    "category": "육류,고기",
+    "category_full": "한식 > 육류,고기",
+    "m": 203,
+    "url": "http://place.map.kakao.com/429876967",
+    "kakao_id": "429876967",
+    "address": "서울 강남구 강남대로114길 15"
+   },
+   {
+    "name": "이자카야고코",
+    "why": "고기 말고 다른 메뉴도 원할 때 고를 수 있는 일본식 주점이에요",
+    "category": "일본식주점",
+    "category_full": "술집 > 일본식주점",
+    "m": 192,
+    "url": "http://place.map.kakao.com/519935750",
+    "kakao_id": "519935750",
+    "address": "서울 강남구 봉은사로2길 21"
+   }
+  ],
+  "headline": "12/17(목) 저녁 7시, 신논현",
+  "reasons": [
+   "월·화는 수진 님 출장, 수는 태호 님 야간 근무, 금은 하늘 님 가족 모임이라 다 같이 모일 수 있는 날은 목요일뿐이에요",
+   "도윤 님이 목요일 다른 회식 뒤 늦게라도 오겠다고 하셨어요",
+   "신논현은 가장 오래 걸리는 사람이 21분으로 후보 중 가장 공평해요(강남 4·사당 19·잠실 21·여의도 20분)",
+   "못 먹는 음식이 없어서 역 가까운 고깃집·주점으로 골랐어요"
+  ],
+  "compromises": [
+   "도윤 님: 목요일 다른 회식이 있어 늦게 합류"
+  ],
+  "announcement": "🍻 팀 회식: 12/17(목) 저녁 7시, 신논현역 근처!\n1순위는 더바른정육식당 강남신논현본점이에요. 도윤 님은 다른 회식 끝나고 늦게 오세요 🙌",
+  "made": "2026-12-09T13:16:37"
+ },
+ "planning": {
+  "running": false,
+  "steps": [
+   {
+    "kind": "view_people",
+    "title": "참석자 조건 확인",
+    "text": "팀 회식 참석자 조건 확인",
+    "at": "2026-12-09T13:16:26"
+   },
+   {
+    "kind": "rank_dates",
+    "title": "날짜 맞추기",
+    "text": "팀 회식 모두 되는 날 찾기",
+    "at": "2026-12-09T13:16:26"
+   },
+   {
+    "kind": "rank_places",
+    "title": "중간 지점 계산",
+    "text": "팀원 출발역 기준 공평한 역 찾기",
+    "at": "2026-12-09T13:16:26"
+   },
+   {
+    "kind": "search_food",
+    "title": "식당 찾기",
+    "text": "신논현 회식하기 좋은 주점·고깃집",
+    "at": "2026-12-09T13:16:30"
+   },
+   {
+    "kind": "propose",
+    "title": "약속 안 정리",
+    "text": "목요일 신논현 회식 안 내기",
+    "at": "2026-12-09T13:16:37"
+   }
+  ],
+  "error": "",
+  "started": "2026-12-09T13:16:24",
+  "started_ts": 1796789784.068932
+ },
+ "status": "proposed",
+ "settle": null
+}

@@ -1,0 +1,26 @@
+# 인터넷 공개 주소용 Render 무료 설정. 키는 여기에 적지 않고 Render 화면에서 넣는다.
+# 무료 서버는 잠들 때 파일이 지워지므로 약속은 DATABASE_URL(PostgreSQL, 예: Neon 무료)에 저장한다.
+services:
+  - type: web
+    name: yaksok
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn yaksok.server:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/status
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: PYTHONPATH
+        value: src
+      - key: TZ
+        value: Asia/Seoul
+      - key: PUBLIC_DEMO
+        value: "1"
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: KAKAO_REST_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false
