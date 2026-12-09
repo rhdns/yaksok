@@ -380,7 +380,7 @@ def settle(mid: str, body: SettleIn):
     diff = out.get("total", 0) - sum(x["amount"] for x in shares)
     if shares and diff:
         shares[0]["amount"] += diff
-        shares[0]["why"] = (shares[0].get("why") or "") + " (총액에 맞춰 조정)"
+        shares[0]["why"] = shares[0].get("why") or "100원 단위 맞춤"
     out["said"] = body.said
     store.update(mid, lambda d: d.update(settle=out))
     return out

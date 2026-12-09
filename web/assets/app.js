@@ -341,7 +341,7 @@ ${esc(url)}</div>
         </div>
         ${(doc.planning.steps || []).length ? `<details class="sec steps-log"><summary>AI가 정한 과정 보기 (${doc.planning.steps.length}단계)</summary>
           <ol class="tl tl--light">${doc.planning.steps.map((st) => `<li><span class="dot">${ICON.step[st.kind] || ICON.check}</span><div><b>${esc(st.title)}</b><span>${esc(st.text)}</span></div></li>`).join("")}</ol></details>` : ""}
-        ${doc.questions.length ? `<div class="sec"><h3>AI가 대신 물어본 것</h3><div class="qlist">${doc.questions.map((q) => `<div class="qitem"><b>${esc(q.to_name)}</b> ${esc(q.text)}<br>→ ${q.answer ? `<b>${esc(q.answer)}</b>` : "아직 답 없음"}</div>`).join("")}</div></div>` : ""}
+        ${doc.questions.length ? `<div class="sec"><h3>AI가 대신 물어본 것</h3><div class="qlist">${doc.questions.map((q) => `<div class="qitem"><span class="small muted">${esc(q.to_name)} 님에게</span><br>${esc(q.text)}<br>→ ${q.answer ? `<b>${esc(q.answer)}</b>` : "아직 답 없음"}</div>`).join("")}</div></div>` : ""}
         ${confirmed ? `
           <div class="row">
             <a class="btn btn--sm" href="/api/m/${doc.id}/ics">${ICON.cal}달력에 넣기</a>
@@ -424,9 +424,9 @@ ${esc(url)}</div>
       <p class="eyebrow">모임 끝나고</p>
       <h2 class="card__title">정산도 말로 해요</h2>
       <p class="card__sub">총액이랑 사정을 그냥 말해 주세요. 예: "총 12만 8천 원, 서연이는 술 안 마셨으니까 술값 2만 원은 빼 줘"</p>
-      ${myP && myP.parsed ? `<form id="settle-form" class="say">
-        <textarea class="textarea" data-keep="settle" maxlength="300" required placeholder="총 얼마였고, 누가 덜 내거나 더 내야 하는지">${s ? esc(s.said) : ""}</textarea>
-        <button type="button" class="mic" aria-label="말로 입력">${ICON.mic}</button>
+      ${myP && myP.parsed ? `<form id="settle-form">
+        <div class="say"><textarea class="textarea" data-keep="settle" maxlength="300" required placeholder="총 얼마였고, 누가 덜 내거나 더 내야 하는지">${s ? esc(s.said) : ""}</textarea>
+        <button type="button" class="mic" aria-label="말로 입력">${ICON.mic}</button></div>
         <button class="btn btn--block" type="submit" style="margin-top:10px">나눠 줘</button>
       </form>` : ""}
       ${s ? `<div class="shares">${s.shares.map((x) => `<div class="share">${avatar(x.name)}<b>${esc(x.name)}${x.why ? `<small>${esc(x.why)}</small>` : ""}</b><span class="amt">${x.amount.toLocaleString("ko-KR")}원</span></div>`).join("")}</div>
