@@ -3,4 +3,6 @@
 __pycache__/
 data/yaksok.db
 data/build/
-dist/video_work/
+dist/
+docs/slides/img/
+docs/slides/slides.built.html

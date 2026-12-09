@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>약속 잡아줘 발표자료</title>
+<style>
+@font-face { font-family: "PG"; src: url("../../web/assets/fonts/PretendardGOV-Regular.subset.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "PG"; src: url("../../web/assets/fonts/PretendardGOV-Medium.subset.woff2") format("woff2"); font-weight: 500; }
+@font-face { font-family: "PG"; src: url("../../web/assets/fonts/PretendardGOV-Bold.subset.woff2") format("woff2"); font-weight: 700; }
+:root {
+  --ink: #17162b; --sub: #55536e; --weak: #8b89a3; --line: #e7e5f4; --fill: #f4f3fd;
+  --brand: #5b45f0; --brand-dark: #3b2bb8; --brand-soft: #ece9ff; --sun: #ffc94d; --sun-soft: #fff4d6;
+  --ok: #12a26b; --no: #e5484d; --navy: #1e1a5c;
+}
+@page { size: 1280px 720px; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #888; }
+body { font-family: "PG", "Malgun Gothic", sans-serif; color: var(--ink); letter-spacing: -0.02em; word-break: keep-all; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.slide { width: 1280px; height: 720px; position: relative; overflow: hidden; background: #fff; padding: 60px 80px; page-break-after: always; break-after: page; }
+.slide:last-child { page-break-after: auto; }
+.kicker { font-size: 18px; font-weight: 700; color: var(--brand); margin: 0 0 14px; }
+h1 { font-size: 44px; line-height: 1.25; margin: 0; letter-spacing: -0.045em; }
+h1 em { font-style: normal; color: var(--brand); }
+.lead { font-size: 21px; color: var(--sub); line-height: 1.6; margin: 16px 0 0; }
+.pg { position: absolute; right: 40px; bottom: 24px; font-size: 14px; color: var(--weak); }
+.mark { position: absolute; left: 80px; bottom: 24px; font-size: 14px; color: var(--weak); font-weight: 700; display: flex; gap: 8px; align-items: center; }
+.mark i { width: 14px; height: 14px; border-radius: 4px; background: var(--brand); display: inline-block; }
+.phone { border-radius: 26px; box-shadow: 0 18px 40px rgba(40,24,140,.16), 0 0 0 1px rgba(40,24,140,.06); display: block; background: #fff; }
+.crop { overflow: hidden; border-radius: 24px; box-shadow: 0 18px 40px rgba(40,24,140,.14), 0 0 0 1px rgba(40,24,140,.06); background: #fff; }
+.crop img { display: block; width: 100%; }
+.card-img { border-radius: 22px; box-shadow: 0 16px 36px rgba(40,24,140,.13), 0 0 0 1px rgba(40,24,140,.06); display: block; }
+
+/* 표지 */
+.cover { background: radial-gradient(120% 130% at 100% 0%, #8a76ff 0%, #5b45f0 42%, #2a1d8f 100%); color: #fff; }
+.cover .event { font-size: 17px; color: #d9d3ff; font-weight: 500; margin: 0; max-width: 520px; line-height: 1.5; }
+.cover h1 { font-size: 100px; line-height: 1.02; margin-top: 100px; letter-spacing: -0.06em; }
+.cover h1 i { font-style: normal; color: var(--sun); }
+.cover .lead { color: #ebe8ff; font-size: 25px; max-width: 560px; line-height: 1.55; }
+.cover .phones { position: absolute; right: 64px; top: 64px; display: flex; gap: 22px; }
+.cover .phones .phone { width: 250px; }
+.cover .phones .phone:nth-child(2) { margin-top: 64px; }
+.cover .tag { display: inline-block; margin-top: 26px; padding: 9px 16px; border-radius: 99px; background: rgba(255,255,255,.14); font-size: 17px; font-weight: 700; color: #fff; }
+.cover .tag b { color: var(--sun); }
+
+/* 문제 */
+.chat { position: absolute; left: 80px; top: 214px; width: 470px; display: grid; gap: 10px; }
+.bub { justify-self: start; max-width: 380px; padding: 11px 16px; border-radius: 18px 18px 18px 6px; background: #f1f0f7; font-size: 18px; line-height: 1.4; color: #333; }
+.bub b { color: var(--brand); margin-right: 6px; font-size: 15px; }
+.bub.me { justify-self: end; border-radius: 18px 18px 6px 18px; background: var(--sun); }
+.bub.dim { opacity: .55; }
+.pains { position: absolute; left: 610px; right: 80px; top: 214px; display: grid; gap: 16px; }
+.pain { padding: 22px 26px; border-radius: 20px; background: var(--fill); }
+.pain b { display: block; font-size: 24px; margin-bottom: 6px; }
+.pain span { font-size: 18px; color: var(--sub); line-height: 1.5; }
+.pain .n { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--brand); color: #fff; font-size: 16px; margin-right: 10px; vertical-align: 3px; }
+
+/* 비교표 */
+table { width: 100%; border-collapse: collapse; margin-top: 26px; font-size: 20px; }
+th { text-align: center; font-size: 16px; color: var(--weak); padding: 0 8px 12px; border-bottom: 2px solid var(--ink); font-weight: 700; }
+th:first-child { text-align: left; }
+td { padding: 13px 8px; border-bottom: 1px solid var(--line); text-align: center; font-size: 24px; }
+td.k { text-align: left; font-weight: 700; font-size: 20px; width: 250px; }
+td.k small { display: block; font-size: 15px; color: var(--weak); font-weight: 500; margin-top: 3px; }
+.o { color: var(--brand); } .t { color: #c2a04a; } .x { color: #c9c7d6; }
+tr.me td { background: var(--brand-soft); }
+tr.me td.k { color: var(--brand); padding-left: 16px; border-radius: 14px 0 0 14px; }
+tr.me td:last-child { border-radius: 0 14px 14px 0; }
+.note { margin-top: 14px; font-size: 16px; color: var(--weak); }
+
+/* 흐름 */
+.flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; margin-top: 30px; }
+.flow figure { margin: 0; }
+.flow .crop { height: 380px; }
+.flow figcaption { margin-top: 14px; font-size: 17px; color: var(--sub); line-height: 1.5; }
+.flow figcaption b { display: block; font-size: 21px; color: var(--ink); margin-bottom: 3px; }
+.flow .n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--ink); color: #fff; font-size: 15px; margin-right: 8px; vertical-align: 2px; }
+
+/* 말 이해 */
+.said { padding: 26px 30px; border-radius: 26px 26px 26px 8px; background: var(--sun-soft); font-size: 25px; line-height: 1.55; font-weight: 500; position: relative; }
+.said small { display: block; font-size: 16px; color: #a07a12; font-weight: 700; margin-bottom: 8px; }
+.picks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; }
+.picks div { padding: 13px 16px; border-radius: 14px; background: var(--fill); font-size: 17px; color: var(--sub); line-height: 1.45; }
+.picks b { display: block; font-size: 18px; color: var(--ink); }
+.arrow { font-size: 40px; color: var(--brand); align-self: center; font-weight: 700; }
+
+/* 에이전트 */
+.agent { display: grid; grid-template-columns: 1fr 360px; gap: 40px; margin-top: 26px; }
+.tools { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tool { padding: 15px 18px; border-radius: 16px; background: var(--fill); }
+.tool code { font-family: Consolas, monospace; font-size: 15px; color: var(--brand); font-weight: 700; }
+.tool p { margin: 4px 0 0; font-size: 16.5px; color: var(--sub); line-height: 1.45; }
+.brain { grid-column: 1 / -1; padding: 18px 22px; border-radius: 18px; background: var(--navy); color: #fff; display: flex; gap: 18px; align-items: center; }
+.brain b { font-size: 21px; white-space: nowrap; }
+.brain span { font-size: 16.5px; color: #d8d4ff; line-height: 1.5; }
+.check { grid-column: 1 / -1; padding: 14px 20px; border-radius: 16px; border: 1.5px dashed #c9c3f5; font-size: 16.5px; color: var(--sub); line-height: 1.5; }
+.check b { color: var(--ink); }
+
+/* 중재 */
+.who4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 26px; }
+.who4 div { padding: 14px 16px; border-radius: 16px; background: var(--fill); font-size: 16px; color: var(--sub); line-height: 1.45; }
+.who4 b { display: block; font-size: 19px; color: var(--ink); }
+.who4 s { color: var(--no); text-decoration-thickness: 2px; font-weight: 700; }
+.who4 .hit { background: var(--sun-soft); }
+.chain { display: flex; gap: 10px; align-items: center; margin-top: 22px; flex-wrap: wrap; }
+.chain span { padding: 11px 16px; border-radius: 99px; background: var(--brand-soft); color: var(--brand-dark); font-weight: 700; font-size: 17px; }
+.chain i { font-style: normal; color: var(--weak); font-size: 20px; }
+.result { margin-top: 22px; padding: 18px 22px; border-radius: 18px; background: var(--navy); color: #fff; font-size: 19px; line-height: 1.55; }
+.result b { color: var(--sun); }
+
+/* 장소·식당 */
+.facts { display: grid; gap: 14px; margin-top: 26px; }
+.fact { padding: 18px 22px; border-radius: 18px; background: var(--fill); }
+.fact b { display: block; font-size: 21px; margin-bottom: 4px; }
+.fact span { font-size: 17px; color: var(--sub); line-height: 1.5; }
+.fact strong { color: var(--brand); }
+
+/* 구조 */
+.pipe { display: grid; grid-template-columns: 1fr 34px 1fr 34px 1.2fr 34px 1fr; margin-top: 30px; align-items: stretch; }
+.pipe .box { padding: 20px 20px; border-radius: 20px; background: var(--fill); }
+.pipe .box h3 { margin: 0 0 8px; font-size: 21px; }
+.pipe .box p { margin: 0; font-size: 15.5px; color: var(--sub); line-height: 1.55; }
+.pipe .ai { background: var(--navy); color: #fff; }
+.pipe .ai p { color: #d8d4ff; }
+.pipe .ar { display: grid; place-items: center; font-size: 24px; color: var(--weak); }
+.nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 22px; }
+.num { padding: 18px 20px; border-radius: 18px; border: 1.5px solid var(--line); }
+.num b { display: block; font-size: 40px; line-height: 1; color: var(--brand); letter-spacing: -0.03em; }
+.num span { display: block; margin-top: 8px; font-size: 15.5px; color: var(--sub); line-height: 1.4; }
+.toolsused { margin-top: 18px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 15.5px; color: var(--sub); }
+.toolsused b { color: var(--ink); margin-right: 4px; }
+.toolsused span { padding: 7px 12px; border-radius: 10px; background: var(--fill); }
+
+/* 기대효과 */
+.end { background: radial-gradient(120% 130% at 100% 0%, #3a2aa8 0%, #1e1a5c 60%, #120f3a 100%); color: #fff; }
+.end h1 em { color: var(--sun); }
+.end .kicker { color: var(--sun); }
+.people { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 30px; }
+.person { padding: 20px; border-radius: 18px; background: rgba(255,255,255,.08); }
+.person b { display: block; font-size: 20px; }
+.person p { margin: 8px 0 0; font-size: 16px; color: #cfcaf5; line-height: 1.5; }
+.next { margin-top: 22px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.next div { padding: 4px 0 4px 16px; border-left: 3px solid var(--sun); font-size: 15.5px; color: #cfcaf5; line-height: 1.5; }
+.next b { display: block; color: #fff; font-size: 17px; }
+.end .url { position: absolute; left: 80px; bottom: 56px; font-size: 26px; font-weight: 700; color: #fff; }
+.end .url span { display: block; font-size: 15px; color: #a9a3d9; font-weight: 500; margin-bottom: 6px; }
+.end .bye { position: absolute; right: 80px; bottom: 56px; font-size: 22px; font-weight: 700; color: #fff; text-align: right; }
+.end .bye span { display: block; font-size: 15px; color: #a9a3d9; font-weight: 500; margin-bottom: 6px; }
+</style>
+</head>
+<body>
+
+<!-- 1 표지 -->
+<section class="slide cover">
+  <p class="event">2026 세종사이버대학교 AI응용소프트웨어공학과 · 일상을 바꿀 생성형 AI·AI 에이전트 활용 공모전</p>
+  <h1>약속<br>잡아줘<i>.</i></h1>
+  <p class="lead">단톡방 약속 · 링크 하나<br>각자 한마디 → AI가 날짜·장소·식당까지</p>
+  <span class="tag">조건 이해 · 공평한 중간 지점 · <b>막히면 대신 물어보는 AI 에이전트</b></span>
+  <div class="phones"><img class="phone" src="shots/home.png" alt=""><img class="phone" src="shots/plan_view.png" alt=""></div>
+</section>
+
+<!-- 2 문제 -->
+<section class="slide">
+  <p class="kicker">문제</p>
+  <h1>약속 하나에 단톡방 메시지 수십 개<br><em>정리는 늘 한 사람 몫</em></h1>
+  <div class="chat">
+    <div class="bub"><b>수진</b>다음 주 회식 언제 돼요?</div>
+    <div class="bub"><b>태호</b>저는 수요일 빼고요</div>
+    <div class="bub"><b>하늘</b>금요일은 가족 모임이 있어서…</div>
+    <div class="bub"><b>도윤</b>목요일은 다른 회식이 잡혀서 ㅠ</div>
+    <div class="bub dim"><b>태호</b>장소는 어디로? 저 사당이에요</div>
+    <div class="bub dim"><b>도윤</b>강남은 여의도에서 멀어요</div>
+    <div class="bub me">그래서… 언제, 어디서, 뭐 먹어요?</div>
+  </div>
+  <div class="pains">
+    <div class="pain"><b><span class="n">1</span>날짜 · 장소 · 식당, 세 번의 투표</b><span>하나 정하면 다음 문제. 투표를 만들고 기다리고 다시 묻기</span></div>
+    <div class="pain"><b><span class="n">2</span>멀리 사는 사람만 늘 손해</b><span>목소리 큰 사람 동네로 정해지기 쉬움. 모두의 이동 시간은 아무도 계산 안 함</span></div>
+    <div class="pain"><b><span class="n">3</span>엇갈리면 그대로 멈춤</b><span>모두 되는 날이 없을 때, 누가 누구에게 양보를 부탁할지 어색함</span></div>
+  </div>
+  <div class="mark"><i></i>약속 잡아줘</div><div class="pg">2</div>
+</section>
+
+<!-- 3 비교 -->
+<section class="slide">
+  <p class="kicker">지금 쓰는 방법</p>
+  <h1>날짜만, 장소만, 식당만<br><em>처음부터 끝까지 이어 주는 곳은 없음</em></h1>
+  <table>
+    <tr><th>방법</th><th>날짜 맞추기</th><th>공평한 장소</th><th>식당 고르기</th><th>엇갈릴 때 조율</th><th>각자 말만 하면 끝</th></tr>
+    <tr><td class="k">단톡방 투표<small>후보를 누군가 직접 입력</small></td><td class="o">○</td><td class="t">△</td><td class="t">△</td><td class="x">✕</td><td class="x">✕</td></tr>
+    <tr><td class="k">일정 맞추기 사이트<small>가능한 칸 색칠</small></td><td class="o">○</td><td class="x">✕</td><td class="x">✕</td><td class="x">✕</td><td class="x">✕</td></tr>
+    <tr><td class="k">중간 지점 지도 앱<small>출발지 직접 입력</small></td><td class="x">✕</td><td class="o">○</td><td class="t">△</td><td class="x">✕</td><td class="x">✕</td></tr>
+    <tr><td class="k">AI 대화창<small>한 사람이 모두의 조건을 모아 붙여 넣기</small></td><td class="t">△</td><td class="t">△</td><td class="t">△</td><td class="x">✕</td><td class="x">✕</td></tr>
+    <tr class="me"><td class="k">약속 잡아줘</td><td class="o">○</td><td class="o">○</td><td class="o">○</td><td class="o">○</td><td class="o">○</td></tr>
+  </table>
+  <p class="note">△ 일부만 되거나 사람이 직접 해야 함</p>
+  <div class="mark"><i></i>약속 잡아줘</div><div class="pg">3</div>
+</section>
+
+<!-- 4 흐름 -->
+<section class="slide">
+  <p class="kicker">서비스 흐름</p>
+  <h1>로그인 · 설치 없이 <em>링크 하나</em></h1>
+  <div class="flow">
+    <figure><div class="crop"><img src="shots/home.png" alt=""></div>
+      <figcaption><b><span class="n">1</span>약속 만들기</b>모임 이름 · "다음 주 평일 저녁" → 단톡방에 보낼 링크</figcaption></figure>
+    <figure><div class="crop"><img src="shots/friend_open.png" alt=""></div>
+      <figcaption><b><span class="n">2</span>각자 한마디</b>되는 날 · 출발지 · 먹고 싶은 것. 글 또는 음성</figcaption></figure>
+    <figure><div class="crop"><img src="shots/plan_view.png" alt=""></div>
+      <figcaption><b><span class="n">3</span>AI가 정하기</b>날짜 · 중간 역 · 식당 3곳 · 사람별 이동 시간 · 이유</figcaption></figure>
+    <figure><div class="crop"><img src="shots/settle.png" alt=""></div>
+      <figcaption><b><span class="n">4</span>👍 모두 찬성 → 확정</b>달력 파일 · 단톡방 공지 문구 · 말로 하는 정산</figcaption></figure>
+  </div>
+  <div class="mark"><i></i>약속 잡아줘</div><div class="pg">4</div>
+</section>
+
+<!-- 5 말 이해 -->
+<section class="slide">
+  <p class="kicker">AI 활용 ① 말 이해하기</p>
+  <h1>대충 한 말 → <em>정리된 조건</em></h1>
+  <div style="display:grid; grid-template-columns: 1fr 50px 380px; gap: 20px; margin-top: 30px;">
+    <div>
+      <div class="said"><small>지은이 남긴 말</small>"나 회사 을지로야. 수요일은 안 되고 목요일은 8시부터 돼. 매운 거 못 먹고 1인 3만원 정도면 좋겠어"</div>
+      <div class="picks">
+        <div><b>날짜마다 되는지</b>된다 · 애매 · 안 됨 + 올 수 있는 시각</div>
+        <div><b>출발역</b>"회사 을지로" → 을지로입구역 (수도권 608개 역 중)</div>
+        <div><b>음식</b>먹고 싶은 것 · 피할 것 · 1인 예산 · 술</div>
+        <div><b>되묻기</b>빠진 내용은 한 줄 질문으로</div>
+      </div>
+    </div>
+    <div class="arrow">→</div>
+    <img class="card-img" src="shots/understood.png" alt="" style="width:380px">
+  </div>
+  <div class="mark"><i></i>약속 잡아줘</div><div class="pg">5</div>
+</section>
+
+<!-- 6 에이전트 -->
+<section class="slide">
+  <p class="kicker">AI 활용 ② 약속을 정하는 AI 에이전트</p>
+  <h1>도구를 스스로 골라 쓰며 <em>날짜 → 장소 → 식당</em></h1>
+  <div class="agent">
+    <div class="tools">
+      <div class="tool"><code>view_people</code><p>모두의 원래 말과 정리된 조건</p></div>
+      <div class="tool"><code>rank_dates</code><p>날짜별 되는·안 되는 사람, 가장 늦은 도착 시각</p></div>
+      <div class="tool"><code>rank_places</code><p>후보 역 60여 곳까지 사람별 지하철 시간, 가장 오래 걸리는 사람 기준 순위</p></div>
+      <div class="tool"><code>search_food</code><p>카카오맵 실시간 검색, 피할 음식 업종 제외</p></div>
+      <div class="tool"><code>ask_person</code><p>막힌 사람에게 남길 질문과 답 버튼</p></div>
+      <div class="tool"><code>propose</code><p>최종 안 · 이유 · 양보한 점 · 공지 문구</p></div>
+      <div class="brain"><b>Claude (claude-opus-5-5)</b><span>계산은 규칙(코드), 판단·설명은 AI. "고기 별로" → 고깃집·꼬치·곱창까지 빼는 식의 뜻 이해</span></div>
+      <div class="check"><b>서버의 확인</b> · 범위 밖 날짜, 없는 역, 검색에 없던 가게 이름이면 받지 않고 다시 하게 함</div>
+    </div>
+    <img class="card-img" src="shots/steps.png" alt="" style="width:360px">
+  </div>
+  <div class="mark"><i></i>약속 잡아줘</div><div class="pg">6</div>
+</section>
+
+<!-- 7 중재 -->
+<section class="slide">
+  <p class="kicker">AI 활용 ③ 막히면 대신 물어보기</p>
+  <h1>모두 되는 날이 없을 때<br><em>한 사람에게만 콕 집어 질문</em></h1>
+  <div style="display:grid; grid-template-columns: 1fr 380px; gap: 40px;">
+    <div>
+      <div class="who4">
+        <div><b>수진</b><s>월·화</s> 출장</div>
+        <div><b>태호</b><s>수</s> 야간 근무</div>
+        <div><b>하늘</b><s>금</s> 가족 모임</div>
+        <div class="hit"><b>도윤</b><s>목</s> 다른 회식</div>
+      </div>
+      <div class="chain"><span>목요일이면 세 명 가능</span><i>→</i><span>도윤에게 질문</span><i>→</i><span>버튼으로 답</span><i>→</i><span>자동으로 다시 정함</span></div>
+      <div class="result">결과 · <b>12/17(목) 저녁 7시, 신논현</b><br>도윤은 늦게 합류. 가장 오래 걸리는 사람도 약 21분<br>양보한 사람과 이유를 결과 카드에 그대로 표시</div>
+    </div>
+    <img class="card-img" src="shots/question.png" alt="" style="width:380px; margin-top: 4px">
+  </div>
+  <div class="mark"><i></i>약속 잡아줘</div><div class="pg">7</div>
+</section>
+
+<!-- 8 장소·식당 -->
+<section class="slide">
+  <p class="kicker">공평한 장소 · 지금 영업하는 식당</p>
+  <h1>"강남 어때?" 대신 <em>모두의 이동 시간</em></h1>
+  <div style="display:grid; grid-template-columns: 1fr 400px; gap: 44px;">
+    <div class="facts">
+      <div class="fact"><b>수도권 지하철 608개 역 · 노선 그래프</b><span>위키데이터 공개 자료 + 빠진 구간 직접 보완. <strong>환승을 따지는 최단 경로</strong>로 사람별 시간 계산</span></div>
+      <div class="fact"><b>가장 오래 걸리는 사람 기준</b><span>평균만 보면 한 사람이 1시간 넘게 오는 안이 나옴 → <strong>제일 먼 사람의 시간</strong>을 먼저 줄이기</span></div>
+      <div class="fact"><b>카카오맵 실시간 식당 검색</b><span>분기마다 바뀌는 공공 상가 자료 대신 지금 지도에 있는 가게. <strong>영업시간 · 리뷰 링크</strong> 함께 제공</span></div>
+    </div>
+    <div class="crop" style="height: 470px"><img src="shots/plan_card.png" alt=""></div>
+  </div>
+  <div class="mark"><i></i>약속 잡아줘</div><div class="pg">8</div>
+</section>
+
+<!-- 9 구조 -->
+<section class="slide">
+  <p class="kicker">구현</p>
+  <h1>휴대폰 웹 · 서버 · AI · 데이터</h1>
+  <div class="pipe">
+    <div class="box"><h3>웹 화면</h3><p>휴대폰 우선 한 페이지 앱. 음성 입력, 공유 버튼, 실시간 진행 표시</p></div>
+    <div class="ar">→</div>
+    <div class="box"><h3>FastAPI 서버</h3><p>약속 만들기 · 답 · 정하기(백그라운드) · 질문 답 · 투표 · 달력 · 정산</p></div>
+    <div class="ar">→</div>
+    <div class="box ai"><h3>Claude API</h3><p>구조화 출력(때 읽기 · 말 이해 · 정산) + 도구 사용 에이전트(약속 정하기)</p></div>
+    <div class="ar">→</div>
+    <div class="box"><h3>데이터</h3><p>지하철 그래프 · 카카오 로컬 API · PostgreSQL(약속 저장)</p></div>
+  </div>
+  <div class="nums">
+    <div class="num"><b>약 4초</b><span>한마디 → "이렇게 이해했어요"</span></div>
+    <div class="num"><b>약 17초</b><span>4명 조건 → 날짜·장소·식당</span></div>
+    <div class="num"><b>608</b><span>장소 계산에 쓰는 수도권 지하철 역</span></div>
+    <div class="num"><b>6개</b><span>에이전트가 스스로 골라 쓰는 도구</span></div>
+  </div>
+  <div class="toolsused"><b>사용 도구</b><span>Claude API (claude-opus-5-5)</span><span>Claude Code · 기획 · 코딩 · 검사</span><span>FastAPI</span><span>카카오 로컬 API</span><span>위키데이터</span><span>Playwright</span><span>Render · Neon</span></div>
+  <div class="mark"><i></i>약속 잡아줘</div><div class="pg">9</div>
+</section>
+
+<!-- 10 기대효과 -->
+<section class="slide end">
+  <p class="kicker">기대효과</p>
+  <h1>정하는 사람 없이도 <em>약속이 잡히는 단톡방</em></h1>
+  <div class="people">
+    <div class="person"><b>총무</b><p>조건 모으기 · 투표 · 정산 정리에서 해방</p></div>
+    <div class="person"><b>멀리 사는 친구</b><p>이동 시간이 숫자로 보여 공평한 장소</p></div>
+    <div class="person"><b>바쁜 직장인</b><p>답 한 번이면 끝. 엇갈리면 AI가 먼저 물어봄</p></div>
+    <div class="person"><b>부모님 · 가족 모임</b><p>앱 설치 · 가입 없이 링크만 누르고 말하기</p></div>
+  </div>
+  <div class="next">
+    <div><b>버스 · 실시간 길찾기</b>지하철 어림 시간을 실제 경로로</div>
+    <div><b>예약 연결</b>확정과 동시에 식당 예약</div>
+    <div><b>전국 지원</b>지방 도시 철도 · 버스 노선</div>
+    <div><b>반복 모임</b>지난 약속 기억 · 돌아가며 양보</div>
+  </div>
+  <div class="url"><span>바로 써 보기 · 예시 약속은 /m/demo</span><!--URL--></div>
+  <div class="bye"><span>약속 잡아줘</span>감사합니다</div>
+</section>
+
+</body>
+</html>

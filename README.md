@@ -83,6 +83,18 @@ set PYTHONPATH=src
 `render.yaml` 로 서비스를 만들고 Render 화면에서 `ANTHROPIC_API_KEY`, `KAKAO_REST_KEY`, `DATABASE_URL` 을 넣습니다.
 `PUBLIC_DEMO=1` 이면 하루 AI 사용 횟수를 막습니다.
 
+## 발표자료 · 시연 영상 만들기
+
+서버를 켠 상태에서(`pip install -r requirements-tools.txt`, `playwright install` 또는 Edge 사용) 차례로 실행합니다. 모두 실제 서버와 실제 AI로 돌립니다.
+
+| 스크립트 | 만드는 것 |
+|---|---|
+| `scripts/slide_shots.py` | 발표자료에 넣을 화면(친구 답하기, 엇갈린 회식 → 질문 → 다시 정하기 → 확정 → 정산) |
+| `scripts/build_slides.py` | `docs/slides/slides.html` → 발표자료 PDF·PPTX(메모에 발표 대본) |
+| `scripts/record_demo.py` | 휴대폰 두 대(방장·친구) 녹화 + 내레이션(edge-tts) + 자막 + 자작 배경음악 → 1920×1080 MP4 |
+| `scripts/make_demo.py` | 예시 약속 `data/demo.json` 다시 만들기 |
+| `scripts/make_submission.py` | 제출 폴더 모으기, 소스 zip 키 검사 |
+
 ## 개인정보
 
 - 로그인하지 않습니다. 이름(닉네임)과 남긴 말만 그 약속 안에 저장합니다.
@@ -99,4 +111,4 @@ set PYTHONPATH=src
 
 - 서비스 안의 AI: Anthropic Claude API (`claude-opus-5-5`, 구조화 출력, 도구 사용)
 - 개발: Claude Code(AI 코딩 도구)로 기획·코드 작성·검사를 함께 했습니다.
-- FastAPI, Uvicorn, 바닐라 JavaScript, Pretendard 글꼴(OFL), Playwright(화면 검사)
+- FastAPI, Uvicorn, 바닐라 JavaScript, Pretendard 글꼴(OFL), Playwright(화면 검사·녹화), edge-tts(영상 내레이션)
