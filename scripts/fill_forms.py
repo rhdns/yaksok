@@ -85,6 +85,15 @@ def box(page, rect, s, size=8.6, min_size=6.5, lh=1.35):
     raise SystemExit(f"칸이 너무 작음: {s[:20]}…")
 
 
+def sign(page, rect, who) -> bool:
+    """참가자.json 에 본인 서명 그림(투명 PNG, docs/양식/)이 있으면 넣는다."""
+    if not who.get("서명"):
+        return False
+    page.insert_image(pymupdf.Rect(rect), filename=str(ROOT / "docs/양식" / who["서명"]),
+                      keep_proportion=True, overlay=True)
+    return True
+
+
 def check(page, x, y):
     """□ 왼쪽 위 좌표(단어 상자) 기준으로 체크 표시."""
     page.draw_polyline([(x + 2.2, y + 5.8), (x + 4.6, y + 8.6), (x + 9.4, y + 2.2)],
@@ -137,6 +146,8 @@ def fill() -> None:
                  (56.6, 658.9), (218.6, 658.9), (56.6, 677.5)]:
         check(p, x, y)                                     # 제출자료 점검
     text(p, 223, 788.6, "12", 9)                           # 2026년 12월 __일
+    if sign(p, (440, 764, 506, 795), lead):                # 대표자 서명
+        text(p, 264, 788.6, team.get("작성일", ""), 9)
 
     # 2쪽 작품 소개서
     p = doc[1]
@@ -177,12 +188,16 @@ def fill() -> None:
         clear(p, (162, 590, 533, 604))
         text(p, 166, 601, who["성명"], 9.5)
         text(p, 208, 621.6, "12", 9)
+        if sign(p, (342, 600, 410, 628), who):
+            text(p, 249, 621.6, team.get("작성일", ""), 9)
         p = doc[3 + 2 * i]
         clear(p, (238, 669, 350, 682))
         text(p, 242, 679.6, label, 8.8)
         clear(p, (375, 669, 533, 682))
         text(p, 380, 679.6, who["성명"], 9)
         text(p, 202, 700.7, "12", 9)
+        if sign(p, (402, 684, 470, 710), who):
+            text(p, 240, 700.7, team.get("작성일", ""), 9)
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     doc.save(OUT, garbage=4, deflate=True)
