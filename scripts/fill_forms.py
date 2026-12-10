@@ -8,6 +8,7 @@
 """
 from __future__ import annotations
 
+import json
 import shutil
 from pathlib import Path
 
@@ -91,11 +92,40 @@ def check(page, x, y):
 
 
 def fill() -> None:
+    # 참가자 정보(연락처 등)는 저장소에 올리지 않는 docs/양식/참가자.json 에서 읽는다.
+    team = json.loads((ROOT / "docs/양식/참가자.json").read_text(encoding="utf-8"))
+    lead, members = team["대표"], team["팀원"]
+    people = [("대표", lead)] + [("팀원", m) for m in members]
+    is_team = bool(members)
     doc = pymupdf.open(SRC)
+    # 3·4쪽 동의서는 1인 1부: 팀원 수만큼 덧붙인다
+    for _ in members:
+        doc.insert_pdf(pymupdf.open(SRC), from_page=2, to_page=3)
+
+    def gubun(x_student, x_general, y, who):
+        check(doc_page, x_student if who["구분"] == "재학생" else x_general, y)
 
     # 1쪽 참가신청서
-    p = doc[0]
-    check(p, 156.9, 168.7)                                 # 참가 방식: 개인
+    p = doc_page = doc[0]
+    if is_team:
+        check(p, 221.6, 168.7)                             # 참가 방식: 팀
+        clear(p, (292, 169, 416, 180))
+        text(p, 296, 178, team["팀명"], 9)
+        clear(p, (450, 169, 472, 180))
+        text(p, 458, 178, str(len(people)), 9)             # 총 _명
+    else:
+        check(p, 156.9, 168.7)                             # 참가 방식: 개인
+    clear(p, (180, 189, 256, 199))
+    text(p, 184, 197.5, lead["성명"], 9)
+    gubun(301.0, 352.4, 188.0, lead)
+    clear(p, (198, 226, 282, 236))
+    text(p, 201, 234.3, lead["휴대전화"], 9)
+    clear(p, (330, 226, 448, 236))
+    text(p, 333, 234.3, lead["이메일"], 9)
+    for (y, m) in zip((244.6, 261.6), members):
+        clear(p, (196, y + 1.5, 267, y + 10.6))
+        text(p, 199, y + 9.4, m["성명"], 9)
+        gubun(288.2, 339.5, y, m)
     text(p, 160, 340.5, NAME, 9.5)                         # 작품명
     check(p, 156.9, 351.3)                                 # 개발 방식: A 프로그래밍
     clear(p, (152, 369, 533, 385))
@@ -111,6 +141,10 @@ def fill() -> None:
     # 2쪽 작품 소개서
     p = doc[1]
     text(p, 168, 155, NAME, 9.5)                           # 공개 작품명
+    if is_team:
+        check(p, 168.1, 200.7)                             # 제작자 표기: 팀명·별칭
+        clear(p, (287, 219, 436, 229))
+        text(p, 291, 227.2, team["팀명"], 9)
     clear(p, (165, 164, 533, 195))
     box(p, (168, 166, 530, 196), ONE_LINE, 9)
     clear(p, (165, 284, 533, 300))
@@ -129,16 +163,26 @@ def fill() -> None:
     clear(p, (320, 607, 533, 621))
     text(p, 322, 617.2, URL, 8.6)
 
-    # 3쪽 개인정보 동의서 · 4쪽 저작물 동의서: 동의·이름·서명은 본인이
-    p = doc[2]
-    check(p, 164.0, 570.5)                                 # 참가 유형: 개인 참가자
-    clear(p, (408, 569, 533, 583))
-    text(p, 412, 579.6, NAME, 8.8)
-    text(p, 208, 621.6, "12", 9)
-    p = doc[3]
-    clear(p, (238, 669, 350, 682))
-    text(p, 242, 679.6, NAME, 8.8)
-    text(p, 202, 700.7, "12", 9)
+    # 3쪽 개인정보 동의서 · 4쪽 저작물 동의서 (사람마다 한 부). 서명·날짜(일)·홍보 동의는 본인이
+    label = f"{team['팀명']} · {NAME}" if is_team else NAME
+    for i, (role, who) in enumerate(people):
+        p = doc[2 + 2 * i]
+        check(p, 205.4, 333.4)                             # 필수 개인정보: 동의합니다
+        if not is_team:
+            check(p, 164.0, 570.5)                         # 개인 참가자
+        else:
+            check(p, 237.8 if role == "대표" else 302.6, 570.5)
+        clear(p, (408, 569, 533, 583))
+        text(p, 412, 579.6, label, 8.8)
+        clear(p, (162, 590, 533, 604))
+        text(p, 166, 601, who["성명"], 9.5)
+        text(p, 208, 621.6, "12", 9)
+        p = doc[3 + 2 * i]
+        clear(p, (238, 669, 350, 682))
+        text(p, 242, 679.6, label, 8.8)
+        clear(p, (375, 669, 533, 682))
+        text(p, 380, 679.6, who["성명"], 9)
+        text(p, 202, 700.7, "12", 9)
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     doc.save(OUT, garbage=4, deflate=True)
