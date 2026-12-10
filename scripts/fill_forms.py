@@ -205,6 +205,7 @@ def fill() -> None:
             check(p, 120.2, 506.1)                         # ② 홍보 활용: 동의
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
+    doc.subset_fonts()
     doc.save(OUT, garbage=4, deflate=True)
     print("작성본 →", OUT.name, f"(요약 {len(SUMMARY)}자)")
 
