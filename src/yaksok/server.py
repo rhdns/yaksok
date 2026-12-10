@@ -147,7 +147,8 @@ class SettleIn(AuthIn):
 @app.get("/api/status")
 def status():
     return {"ok": True, "ai": ai.enabled(), "food_key": bool(os.getenv("KAKAO_REST_KEY")),
-            "stations": len(transit.stations()), "public": PUBLIC}
+            "stations": len(transit.stations()), "public": PUBLIC,
+            "db": "postgres" if store.PG_URL else "file"}
 
 
 @app.post("/api/meetings")

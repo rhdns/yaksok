@@ -33,7 +33,7 @@ NOTES = [
 
 
 def main() -> None:
-    url = os.getenv("DEPLOY_URL", "https://yaksok.onrender.com")
+    url = os.getenv("DEPLOY_URL", "https://yaksok-7rix.onrender.com")
     BUILT.write_text(SRC.read_text(encoding="utf-8").replace("<!--URL-->", url), encoding="utf-8")
     IMG.mkdir(parents=True, exist_ok=True)
     for old in IMG.glob("*.png"):

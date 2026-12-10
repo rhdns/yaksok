@@ -8,8 +8,9 @@
 
 ## 바로 써 보기
 
-- 인터넷 주소: (배포 후 적음)
-- 예시 약속(구경용): 주소 뒤에 `/m/demo`
+- 인터넷 주소: https://yaksok-7rix.onrender.com
+- 예시 약속(구경용): https://yaksok-7rix.onrender.com/m/demo
+- 소스: https://github.com/rhdns/yaksok
 - 내 PC에서: `run.bat` 을 두 번 누르면 브라우저가 열립니다(처음 한 번은 설치에 몇 분). `.env` 에 키 두 개를 넣어야 합니다(아래 '직접 켜기').
 
 ## 어떻게 쓰나요
