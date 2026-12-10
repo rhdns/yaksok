@@ -169,6 +169,8 @@ def fill() -> None:
     box(p, (168, 444, 530, 492), EFFECT, 8.2)
     check(p, 168.1, 546.4)                                 # 대표 이미지 1장
     check(p, 293.4, 546.4)                                 # 실행 화면 2~4장
+    if lead.get("홍보동의"):
+        check(p, 168.1, 584.7)                             # 시연 영상 홍보 활용 가능
     clear(p, (270, 562, 533, 575))
     text(p, 272, 572, "대표·실행이미지 (대표이미지.png, 실행화면_1~4.png)", 8.4)
     clear(p, (320, 607, 533, 621))
@@ -198,6 +200,9 @@ def fill() -> None:
         text(p, 202, 700.7, "12", 9)
         if sign(p, (402, 684, 470, 710), who):
             text(p, 240, 700.7, team.get("작성일", ""), 9)
+        if who.get("홍보동의"):
+            check(p, 120.2, 324.7)                         # ① 저작물 홍보 활용: 동의
+            check(p, 120.2, 506.1)                         # ② 홍보 활용: 동의
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     doc.save(OUT, garbage=4, deflate=True)
